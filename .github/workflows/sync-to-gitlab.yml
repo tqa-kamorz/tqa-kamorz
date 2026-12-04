@@ -1,0 +1,56 @@
+
+name: Sync GitHub to GitLab
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-to-gitlab-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.GITLAB_SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan gitlab.com >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Verify repository histories
+        run: |
+          git remote add gitlab git@gitlab.com:tqa-kamorz/tqa-kamorz.git
+          git fetch gitlab main
+
+          if ! git merge-base HEAD gitlab/main >/dev/null 2>&1; then
+            echo "ERROR: Repository histories are unrelated."
+            exit 1
+          fi
+
+          if ! git merge-base --is-ancestor gitlab/main HEAD; then
+            echo "ERROR: GitLab contains commits missing from GitHub."
+            exit 1
+          fi
+
+      - name: Push to GitLab
+        run: |
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
+          git push gitlab HEAD:main
