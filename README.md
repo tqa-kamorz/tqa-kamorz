@@ -70,4 +70,6 @@ All original graphics and visual materials presented in this portfolio, includin
 
 See [COPYRIGHT](./COPYRIGHT.md) for full details.
 
+---
+
 © 2026 All Rights Reserved.
