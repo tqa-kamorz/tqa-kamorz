@@ -37,7 +37,7 @@ jobs:
 
       - name: Verify repository histories
         run: |
-          git remote add gitlab git@gitlab.com:tqa-LOGIN/tqa-kamorz.git
+          git remote add gitlab git@gitlab.com:tqa-kamorz/tqa-kamorz.git
           git fetch gitlab
 
           if [ -z "$(git ls-remote --heads gitlab main)" ]; then
