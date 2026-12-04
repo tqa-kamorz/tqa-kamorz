@@ -63,13 +63,11 @@ Are you interested in my professional background, projects, or potential collabo
 
 ### © Copyright & Intellectual Property
 
-All rights reserved.
-
-All content published in this repository, including but not limited to graphics, images, logos, visual designs, documentation, text, and other original materials, is the intellectual property of the author, unless otherwise stated.
+All original graphics and visual materials presented in this portfolio, including banners, illustrations, and custom designs, are protected by copyright.
 
 > [!warning]
-> Unauthorized copying, reproduction, modification, distribution, publication, or commercial use of any materials contained in this repository is strictly prohibited without prior written permission from the author.
+> Unauthorized copying, reproduction, modification, redistribution, or reuse without prior written permission is prohibited.
 
-Viewing this repository does not grant any rights to reuse, reproduce, or distribute its content. For permission to use any of the materials, please contact the author.
+See [COPYRIGHT](./COPYRIGHT.md) for full details.
 
 © 2026 All Rights Reserved.
