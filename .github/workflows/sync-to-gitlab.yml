@@ -37,16 +37,13 @@ jobs:
 
       - name: Verify repository histories
         run: |
-          git remote add gitlab git@gitlab.com:tqa-kamorz/tqa-kamorz.git
-          git fetch gitlab main
+          git remote add gitlab git@gitlab.com:tqa-LOGIN/tqa-kamorz.git
+          git fetch gitlab
 
-          if ! git merge-base HEAD gitlab/main >/dev/null 2>&1; then
-            echo "ERROR: Repository histories are unrelated."
-            exit 1
-          fi
-
-          if ! git merge-base --is-ancestor gitlab/main HEAD; then
-            echo "ERROR: GitLab contains commits missing from GitHub."
+          if [ -z "$(git ls-remote --heads gitlab main)" ]; then
+            echo "GitLab main branch does not exist. Initial synchronization."
+          elif ! git merge-base --is-ancestor gitlab/main HEAD; then
+            echo "ERROR: GitLab history differs from GitHub."
             exit 1
           fi
 
